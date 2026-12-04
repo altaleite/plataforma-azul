@@ -19,7 +19,7 @@
  *
  * Ao mudar qualquer arquivo do site, suba o número da versão abaixo.
  */
-const VERSAO = 'v7';
+const VERSAO = 'v8';
 const CACHE = 'plataforma-azul-' + VERSAO;
 const CACHE_FERRAMENTAS = 'plataforma-azul-ferramentas';
 const BASE = '/plataforma-azul/';

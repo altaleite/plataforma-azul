@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Proteção Plataforma Azul — NÃO REMOVER. Deve ser a primeira coisa no <head>. -->
+<script data-pa-login data-remover-no-cliente src="https://altaleite.github.io/plataforma-azul/auth.js"></script>
+<script data-pa-login data-remover-no-cliente>PlataformaAzulAuth.guard();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alta CRIA — dashboard de análises</title>
@@ -8643,6 +8647,7 @@ function semComentariosSeguro(src){
 function montarArquivoCliente(opcoes={}){
   const doc = document.documentElement.cloneNode(true);
   doc.querySelectorAll('[data-remover-no-cliente]').forEach(el=>el.remove());
+  doc.querySelectorAll('#pa-blocker,#pa-wait,#pa-back').forEach(el=>el.remove());
   doc.querySelector('#paineis').innerHTML = '';   // é remontado na abertura
   doc.querySelector('#abas').innerHTML = '';
   // a lista de 243 fazendas sai junto com a tela de importação — o cliente

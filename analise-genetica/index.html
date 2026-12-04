@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Proteção Plataforma Azul — NÃO REMOVER. Deve ser a primeira coisa no <head>. -->
+<script data-pa-login data-remover-no-cliente src="https://altaleite.github.io/plataforma-azul/auth.js"></script>
+<script data-pa-login data-remover-no-cliente>PlataformaAzulAuth.guard();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plataforma Azul — Alta Genetics</title>
@@ -3390,7 +3394,7 @@ async function gerarRelatorioGen(){
   const rotulo = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
   let ifr = null;
   try{
-    const base = (typeof SOURCE_HTML==='string' && SOURCE_HTML) ? SOURCE_HTML : '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    const base = (typeof SOURCE_HTML==='string' && SOURCE_HTML) ? SOURCE_HTML : (function(){const c=document.documentElement.cloneNode(true);c.querySelectorAll('[data-pa-login],#pa-blocker,#pa-wait,#pa-back').forEach(e=>e.remove());return '<!DOCTYPE html>\n'+c.outerHTML;})();
     const json = JSON.stringify(pdfGenConfig()).replace(/</g,'\\u003c');
     const html = base.replace(/(<script id="runtime-config" type="application\/json">)[\s\S]*?(<\/script>)/, (m,a,b)=>a+json+b);
     ifr = document.createElement('iframe');
@@ -8247,7 +8251,7 @@ function initRuntime(){
   // quando o usuário pode gerar uma nova versão para cliente. No iPhone, fazer
   // essa duplicação também no modo cliente consumia memória em dobro (HTML +
   // banco incorporado) e podia fazer o WebKit encerrar a página em branco.
-  if(APP_CONFIG.mode!=='client') SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  if(APP_CONFIG.mode!=='client') SOURCE_HTML=(function(){const c=document.documentElement.cloneNode(true);c.querySelectorAll('[data-pa-login],#pa-blocker,#pa-wait,#pa-back').forEach(e=>e.remove());return '<!DOCTYPE html>\n'+c.outerHTML;})();
   loadMeta();
   if(APP_CONFIG.mode==='client'){
     document.body.classList.add('client-mode');
