@@ -25,6 +25,44 @@
   var STORAGE_KEY = 'plataformaAzul.session';
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuLqckGdPDJAUyGhEjPacycPsNFZ7F8kkDzHIZ6NYnfpOCXHbaEnrBlUFXJtn1UophNg/exec';
 
+  // Acessos sem internet ficam no aparelho até haver sinal para enviar.
+  var FILA_KEY = 'plataformaAzul.fila';
+
+  function lerFila() {
+    try { return JSON.parse(localStorage.getItem(FILA_KEY)) || []; }
+    catch (e) { return []; }
+  }
+
+  function salvarFila(fila) {
+    try { localStorage.setItem(FILA_KEY, JSON.stringify(fila.slice(-200))); }
+    catch (e) { /* sem espaço: perde o registro, não o acesso */ }
+  }
+
+  function guardarOffline(email) {
+    var fila = lerFila();
+    fila.push({ e: email, p: location.pathname, t: Date.now() });
+    salvarFila(fila);
+  }
+
+  function enviarFila(session) {
+    var lote = lerFila().filter(function (i) { return i.e === session.email; }).slice(0, 20);
+    if (!lote.length) return;
+    var url = APPS_SCRIPT_URL +
+      '?action=log_offline' +
+      '&email=' + encodeURIComponent(session.email) +
+      '&token=' + encodeURIComponent(session.token) +
+      '&expires=' + encodeURIComponent(session.expires) +
+      '&itens=' + encodeURIComponent(JSON.stringify(lote.map(function (i) { return { p: i.p, t: i.t }; })));
+    fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data.ok) return;
+        var enviados = lote.map(function (i) { return i.t + i.p; });
+        salvarFila(lerFila().filter(function (i) { return enviados.indexOf(i.t + i.p) === -1; }));
+      })
+      .catch(function () { /* tenta de novo no próximo acesso */ });
+  }
+
   function getSession() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -61,6 +99,7 @@
 
     // Offline detectado: não adianta esperar o servidor, decide na hora.
     if (navigator.onLine === false) {
+      if (localOk) guardarOffline(session.email);
       callback(localOk, session.email);
       return;
     }
@@ -69,12 +108,14 @@
       '?action=verify' +
       '&email=' + encodeURIComponent(session.email) +
       '&token=' + encodeURIComponent(session.token) +
-      '&expires=' + encodeURIComponent(session.expires);
+      '&expires=' + encodeURIComponent(session.expires) +
+      '&pagina=' + encodeURIComponent(location.pathname);
 
     fetch(url)
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data.ok) {
+          enviarFila(session);
           callback(true, session.email);
         } else {
           clearSession();
@@ -84,6 +125,7 @@
       .catch(function () {
         // Servidor inalcançável (sinal fraco, Apps Script fora do ar):
         // usa a validade local em vez de derrubar quem está em campo.
+        if (localOk) guardarOffline(session.email);
         callback(localOk, session.email);
       });
   }
@@ -193,7 +235,8 @@
 
   // Passo 1 do login: pede ao servidor para mandar um código de 6 dígitos para o e-mail.
   function requestCode(email, callback) {
-    var url = APPS_SCRIPT_URL + '?action=request_code&email=' + encodeURIComponent(email);
+    var url = APPS_SCRIPT_URL + '?action=request_code&email=' + encodeURIComponent(email) +
+      '&pagina=' + encodeURIComponent(location.pathname);
     fetch(url)
       .then(function (r) { return r.json(); })
       .then(callback)
@@ -206,7 +249,8 @@
   function verifyCode(email, code, callback) {
     var url = APPS_SCRIPT_URL +
       '?action=verify_code&email=' + encodeURIComponent(email) +
-      '&code=' + encodeURIComponent(code);
+      '&code=' + encodeURIComponent(code) +
+      '&pagina=' + encodeURIComponent(location.pathname);
     fetch(url)
       .then(function (r) { return r.json(); })
       .then(function (data) {

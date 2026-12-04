@@ -19,7 +19,7 @@
  *
  * Ao mudar qualquer arquivo do site, suba o número da versão abaixo.
  */
-const VERSAO = 'v6';
+const VERSAO = 'v7';
 const CACHE = 'plataforma-azul-' + VERSAO;
 const CACHE_FERRAMENTAS = 'plataforma-azul-ferramentas';
 const BASE = '/plataforma-azul/';
@@ -71,7 +71,11 @@ self.addEventListener('fetch', (e) => {
   const ehPagina = req.mode === 'navigate' ||
                    (req.headers.get('accept') || '').includes('text/html');
 
-  if (ehPagina) {
+  // auth.js também é "rede primeiro": a cópia baixada para uso offline não
+  // pode ficar presa numa versão antiga.
+  const ehAuth = url.pathname === BASE + 'auth.js';
+
+  if (ehPagina || ehAuth) {
     // rede primeiro; se falhar ou passar de 4 s com sinal fraco, usa o guardado
     e.respondWith((async () => {
       const guardado = await caches.match(req, { ignoreSearch: true });
@@ -80,6 +84,10 @@ self.addEventListener('fetch', (e) => {
         if (resp && resp.ok) {
           const copia = resp.clone();
           caches.open(CACHE).then((c) => c.put(req, copia));
+          if (ehAuth) {
+            const outra = resp.clone();
+            caches.open(CACHE_FERRAMENTAS).then((c) => c.put(req, outra));
+          }
         }
         return resp;
       });
