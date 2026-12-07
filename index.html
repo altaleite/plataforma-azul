@@ -471,8 +471,9 @@
 
     var params = new URLSearchParams(location.search);
     var returnTo = params.get('returnTo');
-    if (returnTo) {
-      location.href = decodeURIComponent(returnTo);
+    // só aceita voltar para páginas da própria Plataforma Azul (evita redirecionamento aberto)
+    if (returnTo && returnTo.indexOf('https://altaleite.github.io/plataforma-azul/') === 0) {
+      location.href = returnTo;
     }
   }
 
