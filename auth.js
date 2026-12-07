@@ -172,19 +172,29 @@
       if (w) w.parentNode.removeChild(w);
     }
 
-    // rede de segurança: se o servidor não responder em 8s, manda pro hub
-    var timeout = setTimeout(function () {
+    // rede de segurança: se o servidor demorar mais de 12s, vale a sessão
+    // guardada (a mesma regra do uso sem internet). Mandar para o hub aqui
+    // criava um vai-e-volta com o hub em páginas pesadas e conexões lentas.
+    var liberado = false;
+    function liberar() {
+      if (liberado) return;
+      liberado = true;
+      reveal();
+      addBackLink(hubUrl);
+    }
+    function irParaHub() {
       location.replace(hubUrl + '?returnTo=' + encodeURIComponent(location.href));
-    }, 8000);
+    }
+    var timeout = setTimeout(function () {
+      var sess = getSession();
+      if (sess && sess.email && sess.token && sess.expires > Date.now()) liberar();
+      else irParaHub();
+    }, 12000);
 
     verifySession(function (ok) {
       clearTimeout(timeout);
-      if (ok) {
-        reveal();
-        addBackLink(hubUrl);
-      } else {
-        location.replace(hubUrl + '?returnTo=' + encodeURIComponent(location.href));
-      }
+      if (ok) liberar();
+      else irParaHub();   // inclui o caso de a sessão ser recusada depois da liberação local
     });
   }
 
