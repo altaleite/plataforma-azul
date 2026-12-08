@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head><style id="pa-carregando">html{visibility:hidden}</style>
+<script src="../../auth.js"></script>
+<script>
+  if (window.PlataformaAzulAuth && typeof PlataformaAzulAuth.guard === 'function') {
+    PlataformaAzulAuth.guard({hubUrl: new URL('../../', location.href).href});
+    document.getElementById('pa-carregando').remove();
+  } else {
+    location.replace(new URL('../../', location.href).href);
+  }
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#102b58" name="theme-color"/>
+<meta content="Autores e conselheiros do Padrão Ouro 2026." name="description"/>
+<title>Autores | Padrão Ouro 2026</title>
+<link href="style.css?v=125" rel="stylesheet"/>
+<link href="manifest.webmanifest?v=101" rel="manifest"/><link href="FAVICON.png?v=107" rel="icon" type="image/png"/><link href="apple-touch-icon.png?v=101" rel="apple-touch-icon" sizes="180x180"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><meta content="Padrão Ouro" name="apple-mobile-web-app-title"/><meta content="website" property="og:type"/><meta content="Autores | Padrão Ouro 2026" property="og:title"/><meta content="Autores e conselheiros do Padrão Ouro 2026." property="og:description"/><meta content="pt_BR" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="en_US" property="og:locale:alternate"/><meta content="es_ES" property="og:locale:alternate"/></head>
+<body>
+<a class="skip-link" href="#autores">Pular para os autores</a>
+<header class="site-header public-header">
+<div class="header-inner">
+<a aria-label="Página inicial do Padrão Ouro" class="brand-lockup" href="index.html">
+<img alt="Padrão Ouro" class="po-logo po-logo-compact" src="padrao-ouro-sem-alta.png"/>
+<span aria-hidden="true" class="brand-divider"></span>
+<span class="brand-meta">
+<strong>4ª edição</strong>
+<span>Autores e conselheiros</span>
+</span>
+</a>
+<nav aria-label="Navegação principal" class="main-nav"><a class="nav-portal" href="../index.html">&larr; Página inicial</a><a href="index.html">Início</a><a href="index.html#capitulos">Capítulos</a><a aria-current="page" href="autores.html">Autores</a></nav><div class="header-end"><div class="header-search"><svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="header-search-input" placeholder="Buscar..." aria-label="Buscar palavras na pãgina"/></div><img alt="Alta" class="header-alta" src="alta-azul.png"/>
+<button aria-expanded="false" aria-label="Abrir menu" class="mobile-toggle"><span></span></button>
+</div>
+</div>
+</header>
+<main>
+<section class="page-hero">
+<div class="page-hero-inner">
+<span class="eyebrow">Padrão Ouro 2026</span>
+<h1>Autores e conselheiros</h1>
+<p>Biografias oficiais da 4ª edição e fotografias atualizadas conforme o material disponibilizado pelos autores.</p>
+</div>
+</section>
+<section class="section white" id="autores">
+<div class="section-inner">
+<div class="section-heading">
+<div>
+<span class="section-kicker">Corpo técnico</span>
+<h2>Conhecimento construído em conjunto</h2>
+</div>
+<p>Um corpo técnico multidisciplinar reúne pesquisa, assistência técnica e experiência prática na criação de bezerras e novilhas leiteiras.</p>
+</div>
+<div class="author-cards" data-author-cards=""><noscript>Ative o JavaScript para visualizar as fotografias e biografias dos autores.</noscript></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-top">
+<img alt="Padrão Ouro" class="footer-po" src="LOGO_PADRAO_BRANCA.png"/>
+<div class="footer-links"><a href="index.html">Início</a><a href="leitura.html">Leitura</a></div>
+<img alt="Alta" class="footer-alta" src="alta-branca.png"/>
+</div>
+<div class="footer-bottom">
+<span>Edição digital · Padrão Ouro 2026</span>
+<span>© <span data-year=""></span> Alta. Todos os direitos reservados.</span>
+</div>
+</div>
+</footer>
+<script src="content.js?v=113"></script>
+<script src="site.js?v=111"></script>
+<script src="authors.js?v=101"></script>
+<script src="translate.js?v=106"></script></body>
+</html>

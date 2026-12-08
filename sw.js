@@ -19,7 +19,7 @@
  *
  * Ao mudar qualquer arquivo do site, suba o número da versão abaixo.
  */
-const VERSAO = 'v10';
+const VERSAO = 'v12';
 const CACHE = 'plataforma-azul-' + VERSAO;
 const CACHE_FERRAMENTAS = 'plataforma-azul-ferramentas';
 const BASE = '/plataforma-azul/';
@@ -67,6 +67,27 @@ self.addEventListener('fetch', (e) => {
   // autenticação e qualquer coisa fora do domínio: sempre rede, nunca guardado
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE)) return;
+
+  // O acervo usa a mesma cópia para leitura em campo e para a atualização no hub.
+  if (url.pathname.startsWith(BASE + 'alta-cria-2026/')) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE_FERRAMENTAS);
+      const key = url.origin + url.pathname;
+      const cached = await cache.match(key);
+      const network = fetch(req).then(async response => {
+        if (response.ok) await cache.put(key, response.clone());
+        return response;
+      });
+      if (req.headers.has('X-Alta-Cria-Atualizar')) return network;
+      if (!cached) return network;
+      if (req.mode === 'navigate') {
+        const timeout = new Promise(resolve => setTimeout(() => resolve(cached), ESPERA_REDE_MS));
+        return Promise.race([network.catch(() => cached), timeout]);
+      }
+      return network.catch(() => cached);
+    })());
+    return;
+  }
 
   const ehPagina = req.mode === 'navigate' ||
                    (req.headers.get('accept') || '').includes('text/html');

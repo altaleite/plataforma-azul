@@ -415,6 +415,11 @@
         <ul class="tool-list">
           <li><a href="#" data-tool="neonatos-ideagri"><span>Análise de dados · Ideagri</span><span class="arrow" aria-hidden="true">→</span></a></li>
           <li><a href="#" data-tool="neonatos-excel-dcu"><span>Análise de dados · Excel/DCU/MyDC</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="alta-cria-2026/index.html" data-tool="neonatos-alta-cria"><span>Alta CRIA · Acervo 2026</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="alta-cria-2026/dados/index.html"><span>Alta CRIA · Questionário 2026</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="alta-cria-2026/fazendas/index.html"><span>Alta CRIA · Banco de dados 2017-2026</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="alta-cria-2026/padrao-ouro/index.html"><span>Padrão Ouro de Criação de Bezerras e Novilhas</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="alta-cria-2026/perguntaserespostas/index.html"><span>Alta CRIA · Perguntas e Respostas</span><span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </article>
 
@@ -433,12 +438,14 @@
 </div>
 
 <script src="auth.js"></script>
+<script src="alta-cria-2026/arquivos-offline.js"></script>
 <script>
   // ------------------------------------------------------------------
   // Mapa de ferramentas → URL real. Preencha conforme cada uma for
   // publicada (ver README de cada ferramenta / DEPLOY.md).
   // ------------------------------------------------------------------
   var TOOL_URLS = {
+    'neonatos-alta-cria': 'alta-cria-2026/index.html',
     'genetica-analise':    'https://altaleite.github.io/plataforma-azul/analise-genetica/',
     'genetica-endogamia':  'https://altaleite.github.io/plataforma-azul/endogamia/',
     'genetica-monetizacao':'https://altaleite.github.io/plataforma-azul/monetizacao/',
@@ -551,7 +558,7 @@
     for (var k in TOOL_URLS) {
       if (TOOL_URLS[k].indexOf('COLOQUE-O-CAMINHO-AQUI') === -1) lista.push(TOOL_URLS[k]);
     }
-    return lista;
+    return Array.from(new Set(lista.concat(window.altaCriaArquivosOffline || [])));
   }
 
   function atualizarStatusOffline(){
@@ -566,11 +573,17 @@
     caches.open(CACHE_OFFLINE).then(function(c){
       return c.keys();
     }).then(function(keys){
-      var ferramentas = keys.filter(function(r){
-        return /\/(analise-genetica|endogamia|monetizacao|analise-reprodutiva|evolucao-rebanho|comparativo-acw|padronizador-naab|ideagri|excel-dcu)\//.test(r.url);
+      var urls = new Set(keys.map(function(r){ return r.url; }));
+      function baixado(path){ return urls.has(new URL(path, document.baseURI).href); }
+      var caminhos = Object.values(TOOL_URLS);
+      var ferramentas = caminhos.filter(function(path){
+        if (path === TOOL_URLS['neonatos-alta-cria']) {
+          return window.altaCriaArquivosOffline && window.altaCriaArquivosOffline.every(baixado);
+        }
+        return baixado(path);
       }).length;
       if (ferramentas > 0) {
-        status.textContent = ferramentas + ' de 9 ferramentas disponíveis sem internet. Atualize sempre que alguma ferramenta mudar.';
+        status.textContent = ferramentas + ' de ' + caminhos.length + ' ferramentas disponíveis sem internet. Atualize sempre que alguma ferramenta mudar.';
         status.className = 'pronto';
         btn.textContent = 'Atualizar cópia offline';
       }
@@ -580,6 +593,10 @@
   document.getElementById('offlineBtn').addEventListener('click', function(){
     var btn = this;
     var status = document.getElementById('offlineStatus');
+    if (!window.altaCriaArquivosOffline) {
+      status.textContent = 'A lista de arquivos do Alta CRIA não carregou. Reconecte e atualize a página para baixar as ferramentas.';
+      return;
+    }
     var alvos = alvosOffline();
     var feitos = 0, falhas = 0;
 
@@ -589,7 +606,7 @@
 
     caches.open(CACHE_OFFLINE).then(function(cache){
       return Promise.all(alvos.map(function(u){
-        return fetch(u, { cache: 'reload' })
+        return fetch(u, { cache: 'reload', headers: u.startsWith('alta-cria-2026/') ? {'X-Alta-Cria-Atualizar':'1'} : {} })
           .then(function(resp){
             if (!resp.ok) throw new Error('falhou');
             return cache.put(u, resp);

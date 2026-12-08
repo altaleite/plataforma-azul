@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><style id="pa-carregando">html{visibility:hidden}</style>
+<script src="../auth.js"></script>
+<script>
+  if (window.PlataformaAzulAuth && typeof PlataformaAzulAuth.guard === 'function') {
+    PlataformaAzulAuth.guard({hubUrl: new URL('../', location.href).href});
+    document.getElementById('pa-carregando').remove();
+  } else {
+    location.replace(new URL('../', location.href).href);
+  }
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alta CRIA · Plataforma azul</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#102e49;font-family:Calibri,Arial,sans-serif}header{background:#0e2e4d;color:#fff;border-bottom:5px solid #f9b000}header>div,main{max-width:960px;margin:auto;padding:38px 24px}header img{width:100px}h1{font-size:clamp(30px,6vw,48px);margin:18px 0 8px}header p{margin:0;color:#d3e1eb}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}a{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #d5e0e9;padding:24px;border-radius:6px}a:hover,a:focus-visible{border-color:#21669b;outline:2px solid #21669b}strong{display:block;font-size:24px;margin-bottom:9px}span{line-height:1.45;color:#425972}</style></head><body><header><div><img src="dados/assets/logo-alta-branca.png" alt="Alta"><h1>Alta CRIA · Plataforma azul</h1><p>Acervo da equipe · Edição 2025/2026</p></div></header><main><nav aria-label="Módulos"><a href="dados/index.html"><strong>Dados do questionário</strong><span>Respostas das fazendas sobre práticas de manejo.</span></a><a href="fazendas/index.html"><strong>Fazendas e benchmarking</strong><span>Indicadores zootécnicos e sanitários, referências por porte e consulta por código.</span></a><a href="padrao-ouro/index.html"><strong>Padrão Ouro</strong><span>Recomendações técnicas para a criação de bezerras e novilhas leiteiras.</span></a><a href="perguntaserespostas/index.html"><strong>Perguntas e Respostas</strong><span>Consulta por tema, capítulo ou palavra-chave.</span></a></nav></main></body></html>
