@@ -19,7 +19,7 @@
  *
  * Ao mudar qualquer arquivo do site, suba o número da versão abaixo.
  */
-const VERSAO = 'v14';
+const VERSAO = 'v15';
 const CACHE = 'plataforma-azul-' + VERSAO;
 const CACHE_FERRAMENTAS = 'plataforma-azul-ferramentas';
 const BASE = '/plataforma-azul/';
@@ -67,6 +67,9 @@ self.addEventListener('fetch', (e) => {
   // autenticação e qualquer coisa fora do domínio: sempre rede, nunca guardado
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE)) return;
+
+  // PDFs (ex.: Padrão Ouro completo) vão direto à rede: são grandes e o navegador pede em partes (Range).
+  if (url.pathname.endsWith('.pdf') || req.headers.has('range')) return;
 
   // O acervo usa a mesma cópia para leitura em campo e para a atualização no hub.
   if (url.pathname.startsWith(BASE + 'alta-cria-2026/')) {
