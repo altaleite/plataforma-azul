@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#17305C" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Plataforma Azul</title>
+
+<!-- Ícones e instalação como app -->
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=1" />
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png?v=1" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=1" />
+<link rel="manifest" href="manifest.webmanifest?v=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Plataforma Azul" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<!-- Prévia ao compartilhar o link (WhatsApp, e-mail, Teams) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Plataforma Azul" />
+<meta property="og:title" content="Plataforma Azul" />
+<meta property="og:description" content="Genética, Reprodução, Pecuária de precisão e Neonatos — as ferramentas da equipe técnica Alta em um só lugar. Acesso restrito." />
+<meta property="og:url" content="https://altaleite.github.io/plataforma-azul/" />
+<meta property="og:image" content="https://altaleite.github.io/plataforma-azul/social-share-v2.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Plataforma Azul" />
+<meta name="twitter:description" content="Genética, Reprodução, Pecuária de precisão e Neonatos — as ferramentas da equipe técnica Alta. Acesso restrito." />
+<meta name="twitter:image" content="https://altaleite.github.io/plataforma-azul/social-share-v2.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --alta:#295097;
+    --alta-deep:#17305C;
+    --alta-deeper:#0d1e3d;
+    --navy-deep:#071427;
+    --cyan:#6fd8ff;
+    --gold:#d7c36e;
+    --mist:#eef2f8;
+    --paper:#f7f8fb;
+    --ink:#0f1b30;
+    --line:rgba(255,255,255,.14);
+    --radius:14px;
+    font-family:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  h1,h2,h3,.wordmark{font-family:'Space Grotesk',system-ui,sans-serif;}
+
+  /* ---------- contour field pattern (signature element) ---------- */
+  .contours{
+    position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  }
+  .contours svg{width:100%;height:100%;display:block;}
+
+  /* ---------- GATE (login) ---------- */
+  #gate{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:flex-start;
+    padding-left:8vw;
+    background:#05101f url('fundo-plataforma-v2.jpg') center right/cover no-repeat;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  /* camada escura à esquerda para o cartão de login ficar sempre legível */
+  #gate::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(95deg, rgba(3,10,22,.92) 0%, rgba(3,10,22,.78) 32%, rgba(3,10,22,.30) 58%, transparent 78%);
+    pointer-events:none;
+  }
+  @media (max-width:900px){
+    #gate{justify-content:center; padding-left:0;}
+    #gate::before{background:linear-gradient(180deg, rgba(3,10,22,.80), rgba(3,10,22,.88));}
+  }
+  #gate.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+  .gate-card{
+    position:relative; z-index:1;
+    width:min(420px,88vw);
+    background:rgba(8,18,38,.68);
+    border:1px solid rgba(111,216,255,.16);
+    border-top:2px solid #6fd8ff;
+    border-radius:16px;
+    padding:44px 36px;
+    backdrop-filter:blur(10px);
+    text-align:center;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.7), 0 0 60px -30px rgba(111,216,255,.4);
+  }
+  .gate-logo{width:58px; height:auto; display:block; margin:0 auto 14px;}
+  .wordmark{
+    color:#fff; font-size:28px; font-weight:700; letter-spacing:-.01em; margin:0 0 4px;
+  }
+  .wordmark span{color:var(--gold);}
+  .gate-sub{
+    color:#c9d4e8; font-size:14px; margin:0 0 28px; line-height:1.5;
+  }
+  .gate-form{display:flex; flex-direction:column; gap:10px; margin-bottom:6px;}
+  .gate-form input{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+    background:rgba(255,255,255,.06); color:#fff; font-size:14px; font-family:inherit;
+    text-align:center;
+  }
+  .gate-form input::placeholder{color:#8ea0c2;}
+  .gate-form input:focus{outline:2px solid #6fd8ff; outline-offset:1px;}
+  .gate-checking{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:8px 0 4px; font-size:14px; color:#b9cde8;
+  }
+  .spinner{
+    width:15px; height:15px; border-radius:50%;
+    border:2px solid rgba(111,216,255,.25); border-top-color:#6fd8ff;
+    animation:pa-spin .8s linear infinite; flex:none;
+  }
+  @keyframes pa-spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .spinner{animation:none;} }
+
+  .gate-btn{
+    padding:12px 14px; border-radius:100px; border:none; cursor:pointer;
+    background:var(--gold); color:#1c2b45; font-weight:600; font-size:14px; font-family:inherit;
+  }
+  .gate-btn:hover{filter:brightness(1.05);}
+  .gate-btn:disabled{opacity:.6; cursor:default;}
+  .gate-link{
+    background:none; border:none; color:#9db3d9; font-size:12px; cursor:pointer;
+    text-decoration:underline; font-family:inherit; padding:4px;
+  }
+  .gate-msg{
+    min-height:20px; font-size:13px; color:#ffb4b4; margin-top:10px;
+  }
+  .gate-msg.ok{color:#a8e6b8;}
+  .gate-foot{
+    margin-top:26px; font-size:12px; color:#8ea0c2;
+  }
+
+  /* ---------- APP (post-login) ---------- */
+  #app{display:none;}
+  #app.visible{display:block;}
+
+  body:has(#app.visible){background:var(--navy-deep);}
+
+  /* ---------- topbar ---------- */
+  header.topbar{
+    background:#0a1730 url('fundo-plataforma-v2.jpg') 68% 42%/cover no-repeat;
+    color:#fff; padding:22px 6vw 26px;
+    position:relative; overflow:hidden;
+    border-bottom:1px solid rgba(111,216,255,.16);
+  }
+  header.topbar::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(100deg, rgba(5,16,31,.96) 0%, rgba(5,16,31,.88) 50%, rgba(5,16,31,.70) 100%);
+    pointer-events:none;
+  }
+  .topbar-row{
+    position:relative; z-index:1;
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .topbar-brand{display:flex; align-items:center; gap:14px;}
+  .topbar-logo{height:30px; width:auto; display:block;}
+  .topbar-title{font-size:23px; font-weight:700; margin:0; letter-spacing:-.01em;}
+  .topbar-title span{color:var(--gold);}
+  .topbar-user{
+    display:flex; align-items:center; gap:10px; font-size:13px; color:#b9c9e4;
+  }
+  .topbar-user button{
+    background:none; border:1px solid rgba(111,216,255,.28); color:#cfe0f5;
+    padding:6px 14px; border-radius:100px; font-size:12px; cursor:pointer;
+    font-family:inherit; transition:background .15s ease, border-color .15s ease;
+  }
+  .topbar-user button:hover{background:rgba(111,216,255,.12); border-color:rgba(111,216,255,.5);}
+  .topbar-user button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
+
+  /* ---------- main ---------- */
+  main{max-width:1280px; margin:0 auto; padding:52px 6vw 90px;}
+
+  .hub-intro{margin-bottom:34px;}
+  .hub-title{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    font-size:clamp(22px,3vw,29px); font-weight:600; color:#eaf1fb;
+    margin:0 0 6px; letter-spacing:-.015em;
+  }
+  .hub-sub{margin:0; font-size:14px; color:#7f95b8;}
+
+  /* ---------- as três áreas, na ordem do ciclo ---------- */
+  .areas{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px;
+    position:relative; align-items:stretch;
+  }
+  .area{
+    position:relative; z-index:1;
+    border-radius:14px;
+    background:linear-gradient(180deg, #102340, #0a172d);
+    border:1px solid rgba(120,160,215,.16);
+    display:flex; flex-direction:column;
+    padding:0 0 8px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .area:hover{border-color:rgba(111,216,255,.34); transform:translateY(-2px);}
+
+  .area-head{padding:26px 22px 16px; position:relative;}
+
+  /* marcador do estágio, alinhado sobre a linha do ciclo */
+  .stage-mark{
+    position:absolute; top:-7px; left:22px; z-index:2;
+    width:13px; height:13px; border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--stage);
+    box-shadow:0 0 0 4px var(--navy-deep), 0 0 14px -2px var(--stage);
+  }
+
+  .area-stage{
+    display:block; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--stage); font-weight:600; margin-bottom:10px;
+  }
+  .area-head h3{
+    margin:0 0 6px; font-size:21px; color:#f0f5fc; font-weight:600; letter-spacing:-.01em;
+  }
+  .area-head p{margin:0; font-size:13px; color:#8ea6c9; line-height:1.55;}
+
+  /* cada área tem sua cor de estágio */
+  .area[data-area="genetica"]{--stage:#6fd8ff;}
+  .area[data-area="reproducao"]{--stage:#7fa6f0;}
+  .area[data-area="pecuaria"]{--stage:#9be3b4;}
+  .area[data-area="neonatos"]{--stage:#d7c36e;}
+
+  .tool-list{list-style:none; margin:0; padding:6px 14px 14px; flex:1; display:flex; flex-direction:column; gap:7px;}
+  .tool-list li a{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:13px 14px; border-radius:9px; text-decoration:none;
+    color:#dbe6f5; background:rgba(255,255,255,.045);
+    border:1px solid transparent;
+    font-size:14px; font-weight:500;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .tool-list li a:hover{
+    background:rgba(255,255,255,.09);
+    border-color:color-mix(in srgb, var(--stage) 40%, transparent);
+    color:#fff;
+  }
+  .tool-list li a:focus-visible{outline:2px solid var(--stage); outline-offset:2px;}
+  .tool-list li a .arrow{
+    color:var(--stage); font-size:15px; opacity:.65;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .tool-list li a:hover .arrow{transform:translateX(3px); opacity:1;}
+
+  /* ---------- painel de uso offline ---------- */
+  .offline-panel{
+    margin-top:28px; padding:20px 22px;
+    border:1px solid rgba(120,160,215,.18); border-radius:13px;
+    background:rgba(16,35,64,.5);
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .offline-copy h3{
+    margin:0 0 4px; font-family:'Space Grotesk',system-ui,sans-serif;
+    font-size:15px; font-weight:600; color:#dce7f6;
+  }
+  .offline-copy p{margin:0; font-size:13px; color:#8ea6c9; line-height:1.55; max-width:62ch;}
+  .offline-copy p.pronto{color:#9fe0b4;}
+  .offline-btn{
+    flex:none; padding:11px 20px; border-radius:100px; cursor:pointer;
+    border:1px solid rgba(111,216,255,.36); background:rgba(111,216,255,.10);
+    color:#cfe7fa; font:600 13px/1 inherit; font-family:inherit;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .offline-btn:hover:not(:disabled){background:rgba(111,216,255,.2); border-color:rgba(111,216,255,.6);}
+  .offline-btn:focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
+  .offline-btn:disabled{opacity:.55; cursor:default;}
+
+  /* faixa de aviso quando o aparelho está sem internet */
+  .sem-rede{
+    background:#3b2f12; color:#f0dfae; text-align:center;
+    padding:9px 16px; font-size:13px;
+    border-bottom:1px solid rgba(215,195,110,.3);
+  }
+
+  footer.hub-foot{
+    text-align:center; font-size:12px; color:#5c718f; padding:8px 6vw 54px;
+  }
+
+
+  /* ---------- refinamento visual do painel ---------- */
+  .area::after{
+    content:''; position:absolute; left:16px; right:16px; top:0; height:2px; border-radius:2px;
+    background:linear-gradient(90deg, var(--stage), transparent 72%); opacity:.85; pointer-events:none;
+  }
+  .area{box-shadow:0 18px 40px -26px rgba(0,0,0,.7);}
+  .area-head{padding-right:76px;}
+  .area-icon{
+    position:absolute; top:24px; right:20px; width:40px; height:40px; border-radius:12px;
+    display:grid; place-items:center; color:var(--stage);
+    background:color-mix(in srgb, var(--stage) 12%, transparent);
+    border:1px solid color-mix(in srgb, var(--stage) 30%, transparent);
+  }
+  .area-icon svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+
+  .tool-list li a{align-items:center; min-height:58px;}
+  .tool-text{display:flex; flex-direction:column; gap:3px; min-width:0; text-wrap:balance;}
+  .tool-name .nowrap{white-space:nowrap;}
+  .tool-name{font-size:14.5px; font-weight:600; color:#e6eef9; line-height:1.3;}
+  .tool-desc{font-size:12.5px; font-weight:400; color:#8ea6c9; line-height:1.45;}
+  .tool-list li a:hover .tool-name{color:#fff;}
+
+  /* área larga (Neonatos): ocupa a linha inteira e organiza em grupos */
+  .area-wide{grid-column:1 / -1;}
+  .area-wide .area-head{padding-bottom:10px; padding-right:90px; max-width:none;}
+  .area-wide .area-head p{max-width:62ch;}
+  .tool-groups{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:26px;
+    padding:6px 22px 22px;
+  }
+  .tool-group{display:flex; flex-direction:column; min-width:0;}
+  .group-label{
+    display:flex; align-items:center; gap:12px; margin:0 0 12px;
+    font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:#9fb4d6;
+  }
+  .group-label::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, rgba(120,160,215,.28), transparent);}
+  .tool-group .tool-list{padding:0; flex:1; display:grid; gap:9px; grid-auto-rows:1fr;}
+  .tool-group.dados .tool-list{grid-template-columns:1fr;}
+  .tool-group.cria .tool-list{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .tool-group.cria .tool-list li.destaque{grid-column:1 / -1;}
+  .tool-list li.destaque a{
+    background:linear-gradient(100deg, color-mix(in srgb, var(--stage) 17%, transparent), rgba(255,255,255,.04));
+    border-color:color-mix(in srgb, var(--stage) 30%, transparent);
+  }
+  .tool-list li.destaque .tool-name{font-size:15.5px;}
+  .tool-group .tool-list li a{height:100%;}
+
+  .area[data-area="genetica"]{grid-row:span 2;}
+  .area .tool-list{display:grid; grid-auto-rows:1fr; gap:9px; align-content:stretch;}
+  .area .tool-list li a{height:100%;}
+  @media (max-width:1099px){
+    .tool-groups{grid-template-columns:1fr; gap:22px;}
+  }
+  @media (max-width:699px){
+    .areas{grid-template-columns:1fr; gap:18px;}
+    .area, .area-wide{grid-column:1 / -1;}
+    .area[data-area="genetica"]{grid-row:auto;}
+    .tool-group.cria .tool-list{grid-template-columns:1fr;}
+    .area-wide .area-head{padding-right:76px;}
+    .tool-groups{padding:6px 14px 18px;}
+    main{padding-top:38px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ GATE: login screen ============ -->
+<div id="gate">
+  <div class="gate-card">
+    <img class="gate-logo" src="logo-alta-branca.png" alt="Alta" />
+    <p class="wordmark">Plataforma <span>Azul</span></p>
+    <p class="gate-sub">Acesso restrito à equipe técnica da Alta.<br/>Entre com seu e-mail institucional.</p>
+
+    <div id="stepChecking" class="gate-form" style="display:none;">
+      <p class="gate-checking"><span class="spinner" aria-hidden="true"></span>Verificando seu acesso…</p>
+    </div>
+
+    <div id="stepEmail" class="gate-form" style="display:none;">
+      <input type="email" id="emailInput" placeholder="seu.nome@altagenetics.com" autocomplete="email" />
+      <button class="gate-btn" id="sendCodeBtn" type="button">Enviar código de acesso</button>
+    </div>
+
+    <div id="stepCode" class="gate-form" style="display:none;">
+      <input type="text" id="codeInput" placeholder="Código de 6 dígitos" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+      <button class="gate-btn" id="confirmCodeBtn" type="button">Confirmar e entrar</button>
+      <button class="gate-link" id="backBtn" type="button">Usar outro e-mail</button>
+    </div>
+
+    <p class="gate-msg" id="gateMsg"></p>
+    <p class="gate-foot">Se seu e-mail não estiver autorizado, fale com Rafael.</p>
+  </div>
+</div>
+
+<!-- ============ APP: hub content (post-login) ============ -->
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="topbar-brand">
+        <img class="topbar-logo" src="logo-alta-branca.png" alt="Alta" />
+        <h1 class="topbar-title">Plataforma <span>Azul</span></h1>
+      </div>
+      <div class="topbar-user">
+        <span id="userEmail"></span>
+        <button id="logoutBtn" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hub-intro">
+      <h2 class="hub-title">Ferramentas da equipe técnica</h2>
+      <p class="hub-sub">Organizadas na ordem do ciclo do animal.</p>
+    </div>
+
+    <section class="areas">
+
+      <article class="area" data-area="genetica">
+        <div class="area-head">
+          <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9M9.5 6.5h5M9.5 17.5h5"/></svg></span>
+          <span class="stage-mark" aria-hidden="true"></span>
+          <span class="area-stage">Antes da concepção</span>
+          <h3>Genética</h3>
+          <p>Seleção, acasalamento e valor genético do rebanho.</p>
+        </div>
+        <ul class="tool-list">
+          <li><a href="#" data-tool="genetica-analise"><span class="tool-text"><span class="tool-name">Análise genética</span><span class="tool-desc">Perfil genético do rebanho a partir do CSV do BlueLink.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#" data-tool="genetica-endogamia"><span class="tool-text"><span class="tool-name">Endogamia</span><span class="tool-desc">Endogamia dos acasalamentos com a base de touros.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#" data-tool="genetica-monetizacao"><span class="tool-text"><span class="tool-name">Monetização</span><span class="tool-desc">Valor econômico do ganho genético.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#" data-tool="genetica-naab"><span class="tool-text"><span class="tool-name">Padronização Código NAAB</span><span class="tool-desc">Corrige e padroniza o NAAB dos touros em planilhas de clientes.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </article>
+
+      <article class="area" data-area="reproducao">
+        <div class="area-head">
+          <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.2h-4.2"/></svg></span>
+          <span class="stage-mark" aria-hidden="true"></span>
+          <span class="area-stage">Concepção e gestação</span>
+          <h3>Reprodução</h3>
+          <p>Desempenho reprodutivo e evolução do rebanho.</p>
+        </div>
+        <ul class="tool-list">
+          <li><a href="#" data-tool="reproducao-analise"><span class="tool-text"><span class="tool-name">Análise reprodutiva</span><span class="tool-desc">Indicadores de desempenho reprodutivo do rebanho.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#" data-tool="reproducao-evolucao"><span class="tool-text"><span class="tool-name">Evolução de rebanho</span><span class="tool-desc">Como o rebanho evolui ao longo do tempo.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </article>
+
+      <article class="area" data-area="pecuaria">
+        <div class="area-head">
+          <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg></span>
+          <span class="stage-mark" aria-hidden="true"></span>
+          <span class="area-stage">Monitoramento e tecnologia</span>
+          <h3>Pecuária de precisão</h3>
+          <p>Tecnologia embarcada no rebanho e retorno do investimento.</p>
+        </div>
+        <ul class="tool-list">
+          <li><a href="#" data-tool="pecuaria-acw"><span class="tool-text"><span class="tool-name">Comparativo de investimento - ACW</span><span class="tool-desc">Retorno do investimento em tecnologia embarcada.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </article>
+
+      <article class="area area-wide" data-area="neonatos">
+        <div class="area-head">
+          <span class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8.5M12 12.5c0-4 3-6.2 7.5-6.2 0 4-3 6.2-7.5 6.2zM12 15.5c0-3-2.4-5-6-5 0 3 2.4 5 6 5z"/></svg></span>
+          <span class="stage-mark" aria-hidden="true"></span>
+          <span class="area-stage">Do nascimento à novilha</span>
+          <h3>Neonatos</h3>
+          <p>Criação de bezerras: dados de campo e referência técnica.</p>
+        </div>
+        <div class="tool-groups">
+          <div class="tool-group dados">
+            <p class="group-label">Análise de dados</p>
+            <ul class="tool-list">
+              <li><a href="#" data-tool="neonatos-ideagri"><span class="tool-text"><span class="tool-name">Análise de dados · Ideagri</span><span class="tool-desc">Painel técnico a partir do CSV do Ideagri.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="#" data-tool="neonatos-excel-dcu"><span class="tool-text"><span class="tool-name"><span class="nowrap">Análise de dados ·</span> <span class="nowrap">Alta CRIA Campo/Excel/DCU/MyDC</span></span><span class="tool-desc">Painel técnico para fazendas com planilha Excel, DCU ou MyDC.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+          <div class="tool-group cria">
+            <p class="group-label">Alta CRIA 2026</p>
+            <ul class="tool-list">
+              <li class="destaque"><a href="alta-cria-2026/index.html" data-tool="neonatos-alta-cria"><span class="tool-text"><span class="tool-name">Alta CRIA · Acervo 2026</span><span class="tool-desc">Todos os módulos da edição reunidos, com download para uso offline.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="alta-cria-2026/dados/index.html"><span class="tool-text"><span class="tool-name">Questionário 2026</span><span class="tool-desc">Respostas das fazendas sobre práticas de manejo.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="alta-cria-2026/fazendas/index.html"><span class="tool-text"><span class="tool-name">Banco de dados 2017-2026</span><span class="tool-desc">Indicadores por porte e consulta por código da fazenda.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="alta-cria-2026/padrao-ouro/index.html"><span class="tool-text"><span class="tool-name">Padrão Ouro de Criação</span><span class="tool-desc">Recomendações técnicas para bezerras e novilhas leiteiras.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="alta-cria-2026/perguntaserespostas/index.html"><span class="tool-text"><span class="tool-name">Perguntas e Respostas</span><span class="tool-desc">Consulta por tema, capítulo ou palavra-chave.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="offline-panel" id="offlinePanel">
+      <div class="offline-copy">
+        <h3>Uso em campo, sem internet</h3>
+        <p id="offlineStatus">Baixe as ferramentas para o aparelho antes de ir a campo. Depois disso elas abrem mesmo sem sinal.</p>
+      </div>
+      <button class="offline-btn" id="offlineBtn" type="button">Baixar para uso offline</button>
+    </section>
+  </main>
+
+  <footer class="hub-foot">Plataforma Azul · equipe técnica Alta · uso interno</footer>
+</div>
+
+<script src="auth.js"></script>
+<script src="alta-cria-2026/arquivos-offline.js"></script>
+<script>
+  // ------------------------------------------------------------------
+  // Mapa de ferramentas → URL real. Preencha conforme cada uma for
+  // publicada (ver README de cada ferramenta / DEPLOY.md).
+  // ------------------------------------------------------------------
+  var TOOL_URLS = {
+    'neonatos-alta-cria': 'alta-cria-2026/index.html',
+    'genetica-analise':    'https://altaleite.github.io/plataforma-azul/analise-genetica/',
+    'genetica-endogamia':  'https://altaleite.github.io/plataforma-azul/endogamia/',
+    'genetica-monetizacao':'https://altaleite.github.io/plataforma-azul/monetizacao/',
+    'genetica-naab':       'https://altaleite.github.io/plataforma-azul/padronizador-naab/',
+    'reproducao-analise':  'https://altaleite.github.io/plataforma-azul/analise-reprodutiva/',
+    'reproducao-evolucao': 'https://altaleite.github.io/plataforma-azul/evolucao-rebanho/',
+    'pecuaria-acw':        'https://altaleite.github.io/plataforma-azul/comparativo-acw/',
+    'neonatos-ideagri':    'https://altaleite.github.io/plataforma-azul/ideagri/',
+    'neonatos-excel-dcu':  'https://altaleite.github.io/plataforma-azul/excel-dcu/'
+  };
+
+  document.querySelectorAll('.tool-list a[data-tool]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var url = TOOL_URLS[a.dataset.tool];
+      if (url && url.indexOf('COLOQUE-O-CAMINHO-AQUI') === -1) {
+        window.location.href = url;
+      } else {
+        alert('Essa ferramenta ainda não tem URL configurada no hub (TOOL_URLS no index.html).');
+      }
+    });
+  });
+
+  function showApp(email){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('app').classList.add('visible');
+    document.getElementById('userEmail').textContent = email;
+    atualizarStatusOffline();
+    marcarRede();
+
+    var params = new URLSearchParams(location.search);
+    var returnTo = params.get('returnTo');
+    // só aceita voltar para páginas da própria Plataforma Azul (evita redirecionamento aberto)
+    if (returnTo && returnTo.indexOf('https://altaleite.github.io/plataforma-azul/') === 0) {
+      location.href = returnTo;
+    }
+  }
+
+  function showGateMsg(msg, ok){
+    var el = document.getElementById('gateMsg');
+    el.textContent = msg;
+    el.classList.toggle('ok', !!ok);
+  }
+
+  var pendingEmail = '';
+
+  document.getElementById('sendCodeBtn').addEventListener('click', function(){
+    var email = document.getElementById('emailInput').value.trim();
+    if (!email) { showGateMsg('Digite seu e-mail.'); return; }
+
+    this.disabled = true;
+    showGateMsg('Enviando código...');
+    var btn = this;
+
+    PlataformaAzulAuth.requestCode(email, function(result){
+      btn.disabled = false;
+      if (result.ok) {
+        pendingEmail = email;
+        document.getElementById('stepEmail').style.display = 'none';
+        document.getElementById('stepCode').style.display = 'flex';
+        document.getElementById('codeInput').focus();
+        showGateMsg('Código enviado — confira seu e-mail.', true);
+      } else {
+        showGateMsg(result.error || 'Não foi possível enviar o código.');
+      }
+    });
+  });
+
+  document.getElementById('confirmCodeBtn').addEventListener('click', function(){
+    var code = document.getElementById('codeInput').value.trim();
+    if (!code) { showGateMsg('Digite o código recebido.'); return; }
+
+    this.disabled = true;
+    showGateMsg('Verificando...');
+    var btn = this;
+
+    PlataformaAzulAuth.verifyCode(pendingEmail, code, function(result){
+      btn.disabled = false;
+      if (result.ok) {
+        showApp(result.email);
+      } else {
+        showGateMsg(result.error || 'Código incorreto.');
+      }
+    });
+  });
+
+  document.getElementById('backBtn').addEventListener('click', function(){
+    document.getElementById('stepCode').style.display = 'none';
+    document.getElementById('stepEmail').style.display = 'flex';
+    document.getElementById('codeInput').value = '';
+    showGateMsg('');
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    PlataformaAzulAuth.logout();
+    location.reload();
+  });
+
+  // ------------------------------------------------------------------
+  // Uso offline: registra o service worker e permite baixar as ferramentas
+  // ------------------------------------------------------------------
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){ /* sem offline */ });
+  }
+
+  var CACHE_OFFLINE = 'plataforma-azul-ferramentas'; // fixo: não é apagado quando o sw.js muda de versão
+
+  function alvosOffline(){
+    var lista = [location.pathname, 'auth.js', 'fundo-plataforma-v2.jpg', 'logo-alta-branca.png'];
+    for (var k in TOOL_URLS) {
+      if (TOOL_URLS[k].indexOf('COLOQUE-O-CAMINHO-AQUI') === -1) lista.push(TOOL_URLS[k]);
+    }
+    return Array.from(new Set(lista.concat(['dados/cadastro.enc','dados/consulta.enc'], window.altaCriaArquivosOffline || [])));
+  }
+
+  function atualizarStatusOffline(){
+    var status = document.getElementById('offlineStatus');
+    var btn = document.getElementById('offlineBtn');
+    if (!status || !btn) return;
+    if (!('caches' in window)) {
+      status.textContent = 'Este navegador não permite uso offline. No iPhone, use o Safari.';
+      btn.style.display = 'none';
+      return;
+    }
+    caches.open(CACHE_OFFLINE).then(function(c){
+      return c.keys();
+    }).then(function(keys){
+      var urls = new Set(keys.map(function(r){ return r.url; }));
+      function baixado(path){ return urls.has(new URL(path, document.baseURI).href); }
+      var caminhos = Object.values(TOOL_URLS);
+      var ferramentas = caminhos.filter(function(path){
+        if (path === TOOL_URLS['neonatos-alta-cria']) {
+          return window.altaCriaArquivosOffline && window.altaCriaArquivosOffline.every(baixado);
+        }
+        return baixado(path);
+      }).length;
+      if (ferramentas > 0) {
+        status.textContent = ferramentas + ' de ' + caminhos.length + ' ferramentas disponíveis sem internet. Atualize sempre que alguma ferramenta mudar.';
+        status.className = 'pronto';
+        btn.textContent = 'Atualizar cópia offline';
+      }
+    }).catch(function(){});
+  }
+
+  document.getElementById('offlineBtn').addEventListener('click', function(){
+    var btn = this;
+    var status = document.getElementById('offlineStatus');
+    if (!window.altaCriaArquivosOffline) {
+      status.textContent = 'A lista de arquivos do Alta CRIA não carregou. Reconecte e atualize a página para baixar as ferramentas.';
+      return;
+    }
+    var alvos = alvosOffline();
+    var feitos = 0, falhas = 0;
+
+    btn.disabled = true;
+    status.className = '';
+    status.textContent = 'Baixando… 0 de ' + alvos.length;
+
+    caches.open(CACHE_OFFLINE).then(function(cache){
+      return Promise.all(alvos.map(function(u){
+        return fetch(u, { cache: 'reload', headers: u.startsWith('alta-cria-2026/') ? {'X-Alta-Cria-Atualizar':'1'} : {} })
+          .then(function(resp){
+            if (!resp.ok) throw new Error('falhou');
+            return cache.put(u, resp);
+          })
+          .then(function(){ feitos++; })
+          .catch(function(){ falhas++; })
+          .then(function(){
+            status.textContent = 'Baixando… ' + (feitos + falhas) + ' de ' + alvos.length;
+          });
+      }));
+    }).then(function(){
+      btn.disabled = false;
+      if (falhas === 0) {
+        status.className = 'pronto';
+        status.textContent = 'Pronto — as ferramentas abrem sem internet por até 30 dias. Refaça sempre que alguma ferramenta for atualizada.';
+        btn.textContent = 'Atualizar cópia offline';
+      } else {
+        status.textContent = falhas + ' item(ns) não baixaram. Verifique a conexão e tente de novo.';
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      status.textContent = 'Não foi possível baixar. Verifique a conexão e tente de novo.';
+    });
+  });
+
+  // aviso quando o aparelho está sem internet
+  function marcarRede(){
+    var existente = document.getElementById('semRede');
+    if (navigator.onLine === false) {
+      if (!existente) {
+        var d = document.createElement('div');
+        d.id = 'semRede'; d.className = 'sem-rede';
+        d.textContent = 'Sem internet — usando a cópia salva no aparelho.';
+        var app = document.getElementById('app');
+        app.insertBefore(d, app.firstChild);
+      }
+    } else if (existente) {
+      existente.parentNode.removeChild(existente);
+    }
+  }
+  window.addEventListener('online', marcarRede);
+  window.addEventListener('offline', marcarRede);
+
+  // Ao carregar: se já existe sessão salva, mostra "Verificando seu acesso…"
+  // em vez do formulário de login — quem já entrou não deve ver tela de login
+  // enquanto o servidor confirma a sessão.
+  (function init(){
+    var stepChecking = document.getElementById('stepChecking');
+    var stepEmail = document.getElementById('stepEmail');
+    var session = PlataformaAzulAuth.getSession();
+
+    if (!session) {
+      stepEmail.style.display = 'flex';
+      return;
+    }
+
+    stepChecking.style.display = 'flex';
+
+    PlataformaAzulAuth.verifySession(function(ok, email){
+      stepChecking.style.display = 'none';
+      if (ok) {
+        showApp(email);
+      } else {
+        stepEmail.style.display = 'flex';
+        showGateMsg('Sua sessão expirou. Entre novamente.');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
