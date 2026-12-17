@@ -92,7 +92,7 @@ button{font-family:inherit}
 .brand b{font-size:17px;font-weight:900;color:var(--ink)}
 .brand b span{color:var(--alta)}
 .user{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--alta),#3AA6DD);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--alta),#3AA6DD) center/cover no-repeat;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(20,33,61,.25);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
 .user .who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .user .who b{color:var(--ink);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .user button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:100px;padding:7px 14px;cursor:pointer;font:700 12.5px 'Lato',sans-serif}
@@ -322,6 +322,25 @@ a.dash:hover::after{opacity:1;transform:translateX(3px)}
     document.getElementById('av').textContent = (nome || '?').charAt(0);
     var d = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('hoje').textContent = 'Equipe técnica · ' + d;
+    fotoDe(email);
+  }
+
+  // Foto de quem entrou: arquivo fotos/<código>.jpg, onde o código é calculado a partir do e-mail
+  // (não aparece nome nem e-mail no endereço). Sem foto, continua a inicial.
+  function fotoDe(email){
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return;
+    var dados = new TextEncoder().encode('pa-foto|' + String(email || '').toLowerCase().trim());
+    crypto.subtle.digest('SHA-256', dados).then(function(buf){
+      var h = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 20);
+      var url = 'fotos/' + h + '.jpg', im = new Image();
+      im.onload = function(){
+        var av = document.getElementById('av');
+        av.style.backgroundImage = 'url(' + url + ')';
+        av.style.color = 'transparent';
+        av.textContent = '';
+      };
+      im.src = url;
+    }).catch(function(){});
   }
 
   // Data da última atualização dos dados (versao.json). Se não carregar, as faixas simplesmente não aparecem.
