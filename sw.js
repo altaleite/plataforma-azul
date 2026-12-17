@@ -19,7 +19,7 @@
  *
  * Ao mudar qualquer arquivo do site, suba o número da versão abaixo.
  */
-const VERSAO = 'v18';
+const VERSAO = 'v19';
 const CACHE = 'plataforma-azul-' + VERSAO;
 const CACHE_FERRAMENTAS = 'plataforma-azul-ferramentas';
 const BASE = '/plataforma-azul/';
@@ -30,6 +30,7 @@ const ESSENCIAL = [
   BASE,
   BASE + 'index.html',
   BASE + 'auth.js',
+  BASE + 'pa-tema.js',
   BASE + 'manifest.webmanifest',
   BASE + 'fundo-plataforma-v2.jpg',
   BASE + 'logo-alta-branca.png',
