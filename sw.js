@@ -19,7 +19,7 @@
  *
  * Ao mudar qualquer arquivo do site, suba o número da versão abaixo.
  */
-const VERSAO = 'v20';
+const VERSAO = 'v21';
 const CACHE = 'plataforma-azul-' + VERSAO;
 const CACHE_FERRAMENTAS = 'plataforma-azul-ferramentas';
 const BASE = '/plataforma-azul/';
@@ -35,6 +35,10 @@ const ESSENCIAL = [
   BASE + 'fundo-plataforma-v2.jpg',
   BASE + 'logo-alta-branca.png',
   BASE + 'logo-alta-azul.png',
+  BASE + 'versao.json',
+  BASE + 'fonts/lato-400.woff2',
+  BASE + 'fonts/lato-700.woff2',
+  BASE + 'fonts/lato-900.woff2',
   BASE + 'icons/icon-192.png',
   BASE + 'icons/icon-512.png',
 ];
@@ -100,7 +104,10 @@ self.addEventListener('fetch', (e) => {
   // pode ficar presa numa versão antiga.
   const ehAuth = url.pathname === BASE + 'auth.js';
 
-  if (ehPagina || ehAuth) {
+  // versao.json (data da última atualização) também: sempre a mais nova possível
+  const ehVersao = url.pathname === BASE + 'versao.json';
+
+  if (ehPagina || ehAuth || ehVersao) {
     // rede primeiro; se falhar ou passar de 4 s com sinal fraco, usa o guardado
     e.respondWith((async () => {
       const guardado = await caches.match(req, { ignoreSearch: true });

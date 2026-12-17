@@ -9,5 +9,22 @@
     location.replace(new URL('../', location.href).href);
   }
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alta CRIA · Plataforma azul</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#102e49;font-family:Calibri,Arial,sans-serif}header{background:#0e2e4d;color:#fff;border-bottom:5px solid #f9b000}header>div,main{max-width:960px;margin:auto;padding:38px 24px}header img{width:100px}h1{font-size:clamp(30px,6vw,48px);margin:18px 0 8px}header p{margin:0;color:#d3e1eb}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}a{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #d5e0e9;padding:24px;border-radius:6px}a:hover,a:focus-visible{border-color:#21669b;outline:2px solid #21669b}strong{display:block;font-size:24px;margin-bottom:9px}span{line-height:1.45;color:#425972}</style></head><body><header><div><img src="dados/assets/logo-alta-branca.png" alt="Alta"><h1>Alta CRIA · Plataforma azul</h1><p>Acervo da equipe · Edição 2025/2026</p></div></header><main><nav aria-label="Módulos"><a href="dados/index.html"><strong>Dados do questionário</strong><span>Respostas das fazendas sobre práticas de manejo.</span></a><a href="fazendas/index.html"><strong>Fazendas e benchmarking</strong><span>Indicadores zootécnicos e sanitários, referências por porte e consulta por código.</span></a><a href="padrao-ouro/index.html"><strong>Padrão Ouro</strong><span>Recomendações técnicas para a criação de bezerras e novilhas leiteiras.</span></a><a href="perguntaserespostas/index.html"><strong>Perguntas e Respostas</strong><span>Consulta por tema, capítulo ou palavra-chave.</span></a></nav></main></body></html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153D88"><title>Alta CRIA · Plataforma azul</title><style>
+@font-face{font-family:'Lato';font-weight:400;font-display:swap;src:url(../fonts/lato-400.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:700;font-display:swap;src:url(../fonts/lato-700.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:900;font-display:swap;src:url(../fonts/lato-900.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#14213d;font-family:'Lato',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 5vw 70px}
+.hero{border-radius:26px;color:#fff;padding:40px 44px;background:linear-gradient(120deg,#0d1e3d 0%,#153D88 58%,#1d4fa8 100%);box-shadow:0 10px 30px -8px rgba(21,61,136,.28)}
+.hero img{height:30px;display:block}.hero h1{font-size:clamp(28px,4vw,40px);font-weight:900;margin:18px 0 6px;line-height:1.1}
+.hero p{margin:0;color:#dbe6f5;font-size:16px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:28px}
+nav a{position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e3e9f2;border-top:4px solid var(--c);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(20,33,61,.06),0 4px 14px rgba(20,33,61,.06);transition:transform .18s,box-shadow .18s;animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+nav a:nth-child(2){animation-delay:.05s}nav a:nth-child(3){animation-delay:.1s}nav a:nth-child(4){animation-delay:.15s}
+nav a:hover,nav a:focus-visible{transform:translateY(-4px);box-shadow:0 16px 34px -14px var(--c);outline:none}
+nav a::after{content:'→';position:absolute;right:20px;top:22px;color:var(--c);font-weight:900;font-size:18px;opacity:.4}
+nav strong{display:block;font-size:16.5px;font-weight:900;margin-top:2px}nav span{color:#5d6b82;font-size:13.5px;line-height:1.5}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){nav a{animation:none}}
+@media (max-width:640px){.hero{padding:28px 22px;border-radius:20px}}
+</style></head><body><div class="wrap"><header class="hero"><img src="dados/assets/logo-alta-branca.png" alt="Alta"><h1>Alta CRIA · Plataforma azul</h1><p>Acervo da equipe · Edição 2025/2026</p></header><nav aria-label="Módulos"><a style="--c:#E8892B" href="dados/index.html"><strong>Dados do questionário</strong><span>Respostas das fazendas sobre práticas de manejo.</span></a><a style="--c:#0F7C8C" href="fazendas/index.html"><strong>Fazendas e benchmarking</strong><span>Indicadores zootécnicos e sanitários, referências por porte e consulta por código.</span></a><a style="--c:#C9A227" href="padrao-ouro/index.html"><strong>Padrão Ouro</strong><span>Recomendações técnicas para a criação de bezerras e novilhas leiteiras.</span></a><a style="--c:#3B5BDB" href="perguntaserespostas/index.html"><strong>Perguntas e Respostas</strong><span>Consulta por tema, capítulo ou palavra-chave.</span></a></nav></div></body></html>
