@@ -330,13 +330,18 @@
   // Devolve (Promise) o conteúdo de dados/<nome>.enc já decifrado.
   function carregarDados(nome) {
     if (cacheDados[nome]) return cacheDados[nome];
-    var p = Promise.all([
-      obterChave(),
-      fetch(BASE_DADOS + nome + '.enc').then(function (r) {
+    function baixar(ignorarCache) {
+      return fetch(BASE_DADOS + nome + '.enc', ignorarCache ? { cache: 'reload' } : undefined).then(function (r) {
         if (!r.ok) throw new Error('arquivo de dados indisponível');
         return r.arrayBuffer();
-      })
-    ]).then(function (v) { return decifrar(v[1], v[0]); });
+      });
+    }
+    // se a chave mudou e o aparelho ainda tem o arquivo antigo, baixa de novo uma vez
+    var p = Promise.all([obterChave(), baixar(false)]).then(function (v) {
+      return decifrar(v[1], v[0]).catch(function () {
+        return baixar(true).then(function (buf) { return decifrar(buf, v[0]); });
+      });
+    });
     p.catch(function () { delete cacheDados[nome]; });
     cacheDados[nome] = p;
     return p;
