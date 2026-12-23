@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#153D88" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Plataforma Azul</title>
+
+<!-- Ícones e instalação como app -->
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=1" />
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png?v=1" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=1" />
+<link rel="manifest" href="manifest.webmanifest?v=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Plataforma Azul" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<!-- Prévia ao compartilhar o link (WhatsApp, e-mail, Teams) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Plataforma Azul" />
+<meta property="og:title" content="Plataforma Azul" />
+<meta property="og:description" content="Genética, Reprodução, Pecuária de precisão e Neonatos — as ferramentas da equipe técnica Alta em um só lugar. Acesso restrito." />
+<meta property="og:url" content="https://altaleite.github.io/plataforma-azul/" />
+<meta property="og:image" content="https://altaleite.github.io/plataforma-azul/social-share-v2.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Plataforma Azul" />
+<meta name="twitter:description" content="Genética, Reprodução, Pecuária de precisão e Neonatos — as ferramentas da equipe técnica Alta. Acesso restrito." />
+<meta name="twitter:image" content="https://altaleite.github.io/plataforma-azul/social-share-v2.jpg" />
+
+<!-- Fonte Lato hospedada no próprio site (funciona também sem internet, em fazenda) -->
+<link rel="preload" href="fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/* Visual claro no padrão dos Dashs Leite (17/12/2026): fundo claro, cartões brancos com cantos
+   arredondados e sombra leve; o azul Alta fica só na faixa do topo (com foto) e nos detalhes.
+   Só visual: login, acesso, ferramentas e dados continuam exatamente como estavam. */
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lato-400.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lato-700.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/lato-900.woff2) format('woff2')}
+
+:root{--alta:#153D88;--alta2:#1d4fa8;--deep:#0d1e3d;--gold:#d7c36e;--paper:#f3f6fb;--ink:#14213d;--muted:#5d6b82;--line:#e3e9f2;
+  --sh:0 1px 2px rgba(20,33,61,.06),0 4px 14px rgba(20,33,61,.06);--sh2:0 10px 30px -8px rgba(21,61,136,.28)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--alta2);outline-offset:2px}
+
+/* ---------- login: cartão branco sobre a foto ---------- */
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:flex-start;padding:16px 6vw;overflow:auto;
+  background:linear-gradient(90deg,rgba(13,30,61,.55),rgba(13,30,61,0) 60%),url('fundo-plataforma-v2.jpg') 70% center/cover no-repeat #0d1e3d;
+  transition:opacity .5s ease,visibility .5s ease}
+#gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.gate-card{width:min(410px,100%);margin:auto 0;background:#fff;border-radius:22px;padding:34px 30px;color:var(--ink);box-shadow:0 30px 60px -20px rgba(5,16,31,.55);animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.gate-logo{height:34px;width:auto;display:block}
+.wordmark{font-size:28px;font-weight:900;margin:20px 0 4px;color:var(--ink);line-height:1.15}
+.wordmark span{color:var(--alta)}
+.gate-sub{margin:0 0 22px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.gate-form{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.gate-form input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#f7f9fc;color:var(--ink);font:inherit;font-size:15px}
+.gate-form input::placeholder{color:#8593aa}
+.gate-form input:focus{outline:2px solid rgba(21,61,136,.35);border-color:var(--alta);background:#fff}
+.gate-checking{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:14px;color:var(--muted)}
+.spinner{width:15px;height:15px;border-radius:50%;border:2px solid rgba(21,61,136,.18);border-top-color:var(--alta);animation:pa-spin .8s linear infinite;flex:none}
+@keyframes pa-spin{to{transform:rotate(360deg)}}
+.gate-btn{padding:13px;border:0;border-radius:100px;background:var(--alta);color:#fff;font:900 14.5px 'Lato',sans-serif;cursor:pointer;transition:background .15s}
+.gate-btn:hover{background:var(--alta2)}
+.gate-btn:disabled{opacity:.6;cursor:default}
+.gate-link{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:4px}
+.gate-msg{min-height:20px;font-size:13px;color:#c0392b;margin:12px 0 0}
+.gate-msg.ok{color:#1e8a4c}
+.gate-foot{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){#gate{padding:16px;justify-content:center;background:linear-gradient(180deg,rgba(13,30,61,.35),rgba(13,30,61,.1) 70%),url('fundo-plataforma-v2.jpg') 78% center/cover no-repeat #0d1e3d}
+  .gate-card{padding:28px 22px}}
+
+/* ---------- app ---------- */
+#app{display:none}
+#app.visible{display:block}
+.sem-rede{background:#fff6dc;color:#6b5311;text-align:center;padding:9px 16px;font-size:13px;font-weight:700;border-bottom:1px solid #f0dfae}
+
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .in{max-width:1240px;margin:0 auto;padding:12px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:26px;display:block}
+.brand i{width:1px;height:22px;background:var(--line)}
+.brand b{font-size:17px;font-weight:900;color:var(--ink)}
+.brand b span{color:var(--alta)}
+.user{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--alta),#3AA6DD) center/cover no-repeat;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(20,33,61,.25);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.user .who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.user .who b{color:var(--ink);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:100px;padding:7px 14px;cursor:pointer;font:700 12.5px 'Lato',sans-serif}
+.user button:hover{border-color:var(--alta);color:var(--alta)}
+@media (max-width:640px){.user .who{display:none}.brand i,.brand b{display:none}}
+
+main{max-width:1240px;margin:0 auto;padding:24px 5vw 70px}
+
+/* faixa de boas-vindas */
+.hero{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:46px 44px 30px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;background:#153D88;isolation:isolate;box-shadow:var(--sh2)}
+.hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url('fundo-plataforma-v2.jpg') 72% 35%/cover no-repeat;animation:zoom 22s ease-out both}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(13,30,61,.92) 0%,rgba(21,61,136,.78) 42%,rgba(21,61,136,.12) 78%)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#bcd3f5}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:900;margin:10px 0 8px;line-height:1.1;max-width:640px}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{margin:0;font-size:16px;color:#dbe6f5;max-width:520px;line-height:1.5}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:100px;padding:6px 12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.chip[hidden]{display:none}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#5be39a;box-shadow:0 0 0 3px rgba(91,227,154,.25)}
+
+/* acesso rápido: fileira de atalhos, todos do mesmo tamanho */
+.quick-h{margin:30px 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#bcd3f5}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.q{display:flex;align-items:center;gap:12px;padding:13px 14px;min-height:66px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .18s,transform .18s;cursor:pointer;font:inherit;text-align:left}
+.q:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.q .ic{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--alta);display:grid;place-items:center;flex:none}
+.q .ic svg{width:20px;height:20px}
+.q b{display:block;font-size:14.5px;font-weight:900;line-height:1.2}
+.q small{display:block;font-size:12px;color:#cfdcf2;margin-top:2px;line-height:1.25}
+@media (max-width:640px){
+  .hero{padding:30px 22px 22px;border-radius:20px;min-height:0}
+  .hero::after{background:linear-gradient(180deg,rgba(13,30,61,.9),rgba(21,61,136,.82))}
+  .quick-h{margin-top:24px}
+  .quick{grid-template-columns:1fr 1fr;gap:8px}
+  .q{padding:10px;min-height:58px}.q small{display:none}.q .ic{width:32px;height:32px}.q b{font-size:13.5px}
+}
+
+/* seções */
+.sec{margin-top:44px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-size:22px;font-weight:900;color:var(--ink)}
+.sec-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.sec-h .tag{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--alta);background:#e8eefb;border-radius:100px;padding:5px 11px}
+
+/* cartões das ferramentas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dash{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:20px 20px 18px;text-decoration:none;color:var(--ink);
+  box-shadow:var(--sh);transition:transform .18s,box-shadow .18s,border-color .18s}
+a.dash:hover{transform:translateY(-4px);box-shadow:0 16px 34px -14px color-mix(in srgb,var(--c) 55%,transparent);border-color:color-mix(in srgb,var(--c) 45%,#fff);border-top-color:var(--c)}
+.dash .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff);transition:background .18s,color .18s}
+.dash .ic svg{width:23px;height:23px}
+a.dash:hover .ic{background:var(--c);color:#fff}
+.dash b{font-size:16.5px;font-weight:900;display:block;line-height:1.25;text-wrap:balance}
+.dash span.d{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:4px}
+a.dash::after{content:'→';position:absolute;right:20px;top:24px;color:var(--c);font-weight:900;font-size:18px;opacity:.35;transition:transform .18s,opacity .18s}
+a.dash:hover::after{opacity:1;transform:translateX(3px)}
+
+/* uso offline */
+.offline-panel{margin-top:44px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;scroll-margin-top:80px}
+.offline-copy{display:flex;align-items:center;gap:14px;min-width:0}
+.offline-copy .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--alta);background:#e8eefb;flex:none}
+.offline-copy .ic svg{width:23px;height:23px}
+.offline-copy h3{margin:0 0 4px;font-size:16.5px;font-weight:900;color:var(--ink)}
+.offline-copy p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5;max-width:62ch}
+.offline-copy p.pronto{color:#1e8a4c;font-weight:700}
+.offline-btn{flex:none;padding:12px 22px;border-radius:100px;cursor:pointer;border:0;background:var(--alta);color:#fff;font:900 13.5px 'Lato',sans-serif;transition:background .15s}
+.offline-btn:hover:not(:disabled){background:var(--alta2)}
+.offline-btn:disabled{opacity:.55;cursor:default}
+@media (max-width:640px){.offline-panel{padding:18px}.offline-btn{width:100%}}
+
+.ver{color:#8593aa;font-size:12.5px;margin-top:50px;text-align:center}
+
+/* entrada animada */
+.rise{opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rise,.hero::before,.gate-card{animation:none;opacity:1;transform:none}*{transition:none !important}.spinner{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ GATE: tela de login (cartão branco sobre a foto) ============ -->
+<div id="gate">
+  <div class="gate-card">
+    <img class="gate-logo" src="logo-alta-azul.png" alt="Alta" />
+    <p class="wordmark">Plataforma <span>Azul</span></p>
+    <p class="gate-sub">Acesso restrito à equipe técnica da Alta.<br/>Entre com seu e-mail institucional.</p>
+
+    <div id="stepChecking" class="gate-form" style="display:none;">
+      <p class="gate-checking"><span class="spinner" aria-hidden="true"></span>Verificando seu acesso…</p>
+    </div>
+
+    <div id="stepEmail" class="gate-form" style="display:none;">
+      <input type="email" id="emailInput" placeholder="seu.nome@altagenetics.com" autocomplete="email" />
+      <button class="gate-btn" id="sendCodeBtn" type="button">Enviar código de acesso</button>
+    </div>
+
+    <div id="stepCode" class="gate-form" style="display:none;">
+      <input type="text" id="codeInput" placeholder="Código de 6 dígitos" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+      <button class="gate-btn" id="confirmCodeBtn" type="button">Confirmar e entrar</button>
+      <button class="gate-link" id="backBtn" type="button">Usar outro e-mail</button>
+    </div>
+
+    <p class="gate-msg" id="gateMsg"></p>
+    <p class="gate-foot">Se seu e-mail não estiver autorizado, fale com Rafael.</p>
+  </div>
+</div>
+
+<!-- ============ APP: conteúdo do hub (depois do login) ============ -->
+<div id="app">
+  <div class="bar"><div class="in">
+    <a class="brand" href="./" title="Início"><img src="logo-alta-azul.png" alt="Alta" /><i></i><b>Plataforma <span>Azul</span></b></a>
+    <div class="user"><div class="av" id="av" aria-hidden="true"></div><div class="who"><b id="userEmail"></b><span>Equipe técnica</span></div><button id="logoutBtn" type="button">Sair</button></div>
+  </div></div>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow" id="hoje">Equipe técnica</div>
+        <h1 id="ola">Olá!</h1>
+        <p class="lead">Todas as ferramentas da equipe técnica num lugar só, na ordem do ciclo do animal.</p>
+        <div class="meta">
+          <span class="chip" id="chipDados" hidden><span class="dot"></span><span id="dadosTxt"></span></span>
+          <span class="chip" id="chipBase" hidden></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Genética -->
+    <section class="sec" data-area="genetica">
+      <div class="sec-h"><div><h2>Genética</h2><p>Seleção, acasalamento e valor genético do rebanho.</p></div><span class="tag">Antes da concepção</span></div>
+      <div class="grid">
+        <a class="dash" style="--c:#0F7C8C" href="#" data-tool="genetica-analise"><span class="ic" data-ic="genetica"></span><div><b>Análise genética</b><span class="d">Perfil genético do rebanho a partir do CSV do BlueLink.</span></div></a>
+        <a class="dash" style="--c:#7B4FA0" href="#" data-tool="genetica-endogamia"><span class="ic" data-ic="endogamia"></span><div><b>Endogamia</b><span class="d">Endogamia dos acasalamentos com a base de touros.</span></div></a>
+        <a class="dash" style="--c:#C9A227" href="#" data-tool="genetica-monetizacao"><span class="ic" data-ic="monetizacao"></span><div><b>Monetização</b><span class="d">Valor econômico do ganho genético.</span></div></a>
+        <a class="dash" style="--c:#3B5BDB" href="#" data-tool="genetica-naab"><span class="ic" data-ic="naab"></span><div><b>Padronização Código NAAB</b><span class="d">Corrige e padroniza o NAAB dos touros em planilhas de clientes.</span></div></a>
+      </div>
+    </section>
+
+    <!-- Reprodução -->
+    <section class="sec" data-area="reproducao">
+      <div class="sec-h"><div><h2>Reprodução</h2><p>Desempenho reprodutivo e evolução do rebanho.</p></div><span class="tag">Concepção e gestação</span></div>
+      <div class="grid">
+        <a class="dash" style="--c:#3AA6DD" href="#" data-tool="reproducao-analise"><span class="ic" data-ic="reproducao"></span><div><b>Análise reprodutiva</b><span class="d">Indicadores de desempenho reprodutivo do rebanho.</span></div></a>
+        <a class="dash" style="--c:#0069B4" href="#" data-tool="reproducao-evolucao"><span class="ic" data-ic="evolucao"></span><div><b>Evolução de rebanho</b><span class="d">Como o rebanho evolui ao longo do tempo.</span></div></a>
+      </div>
+    </section>
+
+    <!-- Pecuária de precisão -->
+    <section class="sec" data-area="pecuaria">
+      <div class="sec-h"><div><h2>Pecuária de precisão</h2><p>Tecnologia embarcada no rebanho e retorno do investimento.</p></div><span class="tag">Monitoramento e tecnologia</span></div>
+      <div class="grid">
+        <a class="dash" style="--c:#2E7D32" href="#" data-tool="pecuaria-acw"><span class="ic" data-ic="precisao"></span><div><b>Comparativo de investimento · ACW</b><span class="d">Retorno do investimento em tecnologia embarcada.</span></div></a>
+      </div>
+    </section>
+
+    <!-- Neonatos -->
+    <section class="sec" data-area="neonatos">
+      <div class="sec-h"><div><h2>Neonatos</h2><p>Criação de bezerras: dados de campo e referência técnica.</p></div><span class="tag">Do nascimento à novilha</span></div>
+      <div class="grid">
+        <a class="dash" style="--c:#E8892B" href="#" data-tool="neonatos-ideagri"><span class="ic" data-ic="painel"></span><div><b>Análise de dados · Ideagri</b><span class="d">Painel técnico a partir do CSV do Ideagri.</span></div></a>
+        <a class="dash" style="--c:#D9480F" href="#" data-tool="neonatos-excel-dcu"><span class="ic" data-ic="planilha"></span><div><b>Análise de dados · Alta CRIA Campo/Excel/DCU/MyDC</b><span class="d">Painel técnico para fazendas com planilha Excel, DCU ou MyDC.</span></div></a>
+        <a class="dash" style="--c:#A61E4D" href="alta-cria-2026/index.html" data-tool="neonatos-alta-cria"><span class="ic" data-ic="acervo"></span><div><b>Alta CRIA · Acervo 2026</b><span class="d">Todos os módulos da edição reunidos, com download para uso offline.</span></div></a>
+      </div>
+    </section>
+
+    <section class="offline-panel" id="offlinePanel">
+      <div class="offline-copy">
+        <span class="ic" data-ic="offline" aria-hidden="true"></span>
+        <div>
+          <h3>Uso em campo, sem internet</h3>
+          <p id="offlineStatus">Baixe as ferramentas para o aparelho antes de ir a campo. Depois disso elas abrem mesmo sem sinal.</p>
+        </div>
+      </div>
+      <button class="offline-btn" id="offlineBtn" type="button">Baixar para uso offline</button>
+    </section>
+
+    <p class="ver" id="ver">Plataforma Azul · equipe técnica Alta · uso interno</p>
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="alta-cria-2026/arquivos-offline.js"></script>
+<script>
+  // ------------------------------------------------------------------
+  // Visual (17/12/2026): ícones, saudação, data dos dados e animação de entrada.
+  // Nada aqui mexe em login, acesso por perfil ou dados.
+  // ------------------------------------------------------------------
+  var ICONES = {
+    genetica:'<path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9M9.5 6.5h5M9.5 17.5h5"/>',
+    endogamia:'<circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5H6v5.3M12 11.5h6v5.3"/>',
+    monetizacao:'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.9-2.8 2s1 1.7 2.8 2 2.8.9 2.8 2-1.1 2-2.8 2c-1.2 0-2.3-.5-2.9-1.3M12 6.5V8M12 16v1.5"/>',
+    naab:'<path d="M3.5 12.5v-7a2 2 0 0 1 2-2h7l8 8a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0z"/><circle cx="8" cy="8" r="1.3"/>',
+    reproducao:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.2h-4.2"/>',
+    evolucao:'<path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/>',
+    precisao:'<circle cx="12" cy="12" r="1.8"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/>',
+    painel:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    planilha:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M3.5 14.8h17M9.5 4.5v15"/>',
+    acervo:'<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>',
+    questionario:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4"/>',
+    banco:'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+    ouro:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>',
+    perguntas:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M9.6 8.4a2.4 2.4 0 0 1 4.6.8c0 1.6-2.2 1.9-2.2 3.2M12 14.6v.1"/>',
+    offline:'<path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M5 18.5h14"/>'
+  };
+  function icone(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[k] || '') + '</svg>'; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ic]'), function(e){ e.innerHTML = icone(e.getAttribute('data-ic')); });
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+
+  // "Bom dia/Boa tarde/Boa noite, <nome>!" + data de hoje (o nome vem do começo do e-mail)
+  function saudacao(email){
+    var nome = String(email || '').split('@')[0].split(/[._-]/)[0];
+    nome = nome ? nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase() : '';
+    var h = new Date().getHours(), oi = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    document.getElementById('ola').innerHTML = esc(oi) + (nome ? ', <span>' + esc(nome) + '</span>' : '') + '!';
+    document.getElementById('av').textContent = (nome || '?').charAt(0);
+    var d = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('hoje').textContent = 'Equipe técnica · ' + d;
+    fotoDe(email);
+  }
+
+  // Foto de quem entrou: arquivo fotos/<código>.jpg, onde o código é calculado a partir do e-mail
+  // (não aparece nome nem e-mail no endereço). Sem foto, continua a inicial.
+  function fotoDe(email){
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return;
+    var dados = new TextEncoder().encode('pa-foto|' + String(email || '').toLowerCase().trim());
+    crypto.subtle.digest('SHA-256', dados).then(function(buf){
+      var h = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 20);
+      var url = 'fotos/' + h + '.jpg', im = new Image();
+      im.onload = function(){
+        var av = document.getElementById('av');
+        av.style.backgroundImage = 'url(' + url + ')';
+        av.style.color = 'transparent';
+        av.textContent = '';
+      };
+      im.src = url;
+    }).catch(function(){});
+  }
+
+  // Data da última atualização dos dados (versao.json). Se não carregar, as faixas simplesmente não aparecem.
+  function carregarVersao(){
+    fetch('versao.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
+      if (!v) return;
+      if (v.atualizado_em) {
+        var dt = new Date(v.atualizado_em + 'T12:00:00');
+        if (!isNaN(dt)) {
+          var t = dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+          document.getElementById('dadosTxt').textContent = 'Dados atualizados em ' + t;
+          document.getElementById('chipDados').hidden = false;
+          document.getElementById('ver').textContent = 'Plataforma Azul · equipe técnica Alta · uso interno · dados atualizados em ' + t;
+        }
+      }
+      if (v.base_touros) {
+        var cb = document.getElementById('chipBase');
+        cb.textContent = 'Base de touros ' + v.base_touros;
+        cb.hidden = false;
+      }
+    }).catch(function(){});
+  }
+
+  // Cartões entram com uma animação suave, um depois do outro
+  function animar(){
+    Array.prototype.forEach.call(document.querySelectorAll('.q, .dash, .offline-panel'), function(e, i){
+      e.classList.add('rise'); e.style.animationDelay = (i * 45) + 'ms';
+    });
+  }
+
+
+  // ------------------------------------------------------------------
+  // Mapa de ferramentas → URL real. Preencha conforme cada uma for
+  // publicada (ver README de cada ferramenta / DEPLOY.md).
+  // ------------------------------------------------------------------
+  var TOOL_URLS = {
+    'neonatos-alta-cria': 'alta-cria-2026/index.html',
+    'genetica-analise':    'https://altaleite.github.io/plataforma-azul/analise-genetica/',
+    'genetica-endogamia':  'https://altaleite.github.io/plataforma-azul/endogamia/',
+    'genetica-monetizacao':'https://altaleite.github.io/plataforma-azul/monetizacao/',
+    'genetica-naab':       'https://altaleite.github.io/plataforma-azul/padronizador-naab/',
+    'reproducao-analise':  'https://altaleite.github.io/plataforma-azul/analise-reprodutiva/',
+    'reproducao-evolucao': 'https://altaleite.github.io/plataforma-azul/evolucao-rebanho/',
+    'pecuaria-acw':        'https://altaleite.github.io/plataforma-azul/comparativo-acw/',
+    'neonatos-ideagri':    'https://altaleite.github.io/plataforma-azul/ideagri/',
+    'neonatos-excel-dcu':  'https://altaleite.github.io/plataforma-azul/excel-dcu/'
+  };
+
+  document.querySelectorAll('a[data-tool]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var url = TOOL_URLS[a.dataset.tool];
+      if (url && url.indexOf('COLOQUE-O-CAMINHO-AQUI') === -1) {
+        window.location.href = url;
+      } else {
+        alert('Essa ferramenta ainda não tem URL configurada no hub (TOOL_URLS no index.html).');
+      }
+    });
+  });
+
+  function showApp(email){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('app').classList.add('visible');
+    document.getElementById('userEmail').textContent = email;
+    atualizarStatusOffline();
+    marcarRede();
+    saudacao(email);
+    carregarVersao();
+    animar();
+
+    var params = new URLSearchParams(location.search);
+    var returnTo = params.get('returnTo');
+    // só aceita voltar para páginas da própria Plataforma Azul (evita redirecionamento aberto)
+    if (returnTo && returnTo.indexOf('https://altaleite.github.io/plataforma-azul/') === 0) {
+      location.href = returnTo;
+    }
+  }
+
+  function showGateMsg(msg, ok){
+    var el = document.getElementById('gateMsg');
+    el.textContent = msg;
+    el.classList.toggle('ok', !!ok);
+  }
+
+  var pendingEmail = '';
+
+  document.getElementById('sendCodeBtn').addEventListener('click', function(){
+    var email = document.getElementById('emailInput').value.trim();
+    if (!email) { showGateMsg('Digite seu e-mail.'); return; }
+
+    this.disabled = true;
+    showGateMsg('Enviando código...');
+    var btn = this;
+
+    PlataformaAzulAuth.requestCode(email, function(result){
+      btn.disabled = false;
+      if (result.ok) {
+        pendingEmail = email;
+        document.getElementById('stepEmail').style.display = 'none';
+        document.getElementById('stepCode').style.display = 'flex';
+        document.getElementById('codeInput').focus();
+        showGateMsg('Código enviado — confira seu e-mail.', true);
+      } else {
+        showGateMsg(result.error || 'Não foi possível enviar o código.');
+      }
+    });
+  });
+
+  document.getElementById('confirmCodeBtn').addEventListener('click', function(){
+    var code = document.getElementById('codeInput').value.trim();
+    if (!code) { showGateMsg('Digite o código recebido.'); return; }
+
+    this.disabled = true;
+    showGateMsg('Verificando...');
+    var btn = this;
+
+    PlataformaAzulAuth.verifyCode(pendingEmail, code, function(result){
+      btn.disabled = false;
+      if (result.ok) {
+        showApp(result.email);
+      } else {
+        showGateMsg(result.error || 'Código incorreto.');
+      }
+    });
+  });
+
+  document.getElementById('backBtn').addEventListener('click', function(){
+    document.getElementById('stepCode').style.display = 'none';
+    document.getElementById('stepEmail').style.display = 'flex';
+    document.getElementById('codeInput').value = '';
+    showGateMsg('');
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    PlataformaAzulAuth.logout();
+    location.reload();
+  });
+
+  // ------------------------------------------------------------------
+  // Uso offline: registra o service worker e permite baixar as ferramentas
+  // ------------------------------------------------------------------
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){ /* sem offline */ });
+  }
+
+  var CACHE_OFFLINE = 'plataforma-azul-ferramentas'; // fixo: não é apagado quando o sw.js muda de versão
+
+  function alvosOffline(){
+    var lista = [location.pathname, 'auth.js', 'pa-tema.js', 'versao.json', 'fundo-plataforma-v2.jpg', 'logo-alta-branca.png', 'logo-alta-azul.png',
+                 'fonts/lato-400.woff2', 'fonts/lato-700.woff2', 'fonts/lato-900.woff2'];
+    for (var k in TOOL_URLS) {
+      if (TOOL_URLS[k].indexOf('COLOQUE-O-CAMINHO-AQUI') === -1) lista.push(TOOL_URLS[k]);
+    }
+    return Array.from(new Set(lista.concat(['dados/cadastro.enc','dados/consulta.enc','dados/acw.enc'], window.altaCriaArquivosOffline || [])));
+  }
+
+  function atualizarStatusOffline(){
+    var status = document.getElementById('offlineStatus');
+    var btn = document.getElementById('offlineBtn');
+    if (!status || !btn) return;
+    if (!('caches' in window)) {
+      status.textContent = 'Este navegador não permite uso offline. No iPhone, use o Safari.';
+      btn.style.display = 'none';
+      return;
+    }
+    caches.open(CACHE_OFFLINE).then(function(c){
+      return c.keys();
+    }).then(function(keys){
+      var urls = new Set(keys.map(function(r){ return r.url; }));
+      function baixado(path){ return urls.has(new URL(path, document.baseURI).href); }
+      var caminhos = Object.values(TOOL_URLS);
+      var ferramentas = caminhos.filter(function(path){
+        if (path === TOOL_URLS['neonatos-alta-cria']) {
+          return window.altaCriaArquivosOffline && window.altaCriaArquivosOffline.every(baixado);
+        }
+        return baixado(path);
+      }).length;
+      if (ferramentas > 0) {
+        status.textContent = ferramentas + ' de ' + caminhos.length + ' ferramentas disponíveis sem internet. Atualize sempre que alguma ferramenta mudar.';
+        status.className = 'pronto';
+        btn.textContent = 'Atualizar cópia offline';
+      }
+    }).catch(function(){});
+  }
+
+  document.getElementById('offlineBtn').addEventListener('click', function(){
+    var btn = this;
+    var status = document.getElementById('offlineStatus');
+    if (!window.altaCriaArquivosOffline) {
+      status.textContent = 'A lista de arquivos do Alta CRIA não carregou. Reconecte e atualize a página para baixar as ferramentas.';
+      return;
+    }
+    var alvos = alvosOffline();
+    var feitos = 0, falhas = 0;
+
+    btn.disabled = true;
+    status.className = '';
+    status.textContent = 'Baixando… 0 de ' + alvos.length;
+
+    caches.open(CACHE_OFFLINE).then(function(cache){
+      return Promise.all(alvos.map(function(u){
+        return fetch(u, { cache: 'reload', headers: u.startsWith('alta-cria-2026/') ? {'X-Alta-Cria-Atualizar':'1'} : {} })
+          .then(function(resp){
+            if (!resp.ok) throw new Error('falhou');
+            return cache.put(u, resp);
+          })
+          .then(function(){ feitos++; })
+          .catch(function(){ falhas++; })
+          .then(function(){
+            status.textContent = 'Baixando… ' + (feitos + falhas) + ' de ' + alvos.length;
+          });
+      }));
+    }).then(function(){
+      btn.disabled = false;
+      if (falhas === 0) {
+        status.className = 'pronto';
+        status.textContent = 'Pronto — as ferramentas abrem sem internet por até 30 dias. Refaça sempre que alguma ferramenta for atualizada.';
+        btn.textContent = 'Atualizar cópia offline';
+      } else {
+        status.textContent = falhas + ' item(ns) não baixaram. Verifique a conexão e tente de novo.';
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      status.textContent = 'Não foi possível baixar. Verifique a conexão e tente de novo.';
+    });
+  });
+
+  // aviso quando o aparelho está sem internet
+  function marcarRede(){
+    var existente = document.getElementById('semRede');
+    if (navigator.onLine === false) {
+      if (!existente) {
+        var d = document.createElement('div');
+        d.id = 'semRede'; d.className = 'sem-rede';
+        d.textContent = 'Sem internet — usando a cópia salva no aparelho.';
+        var app = document.getElementById('app');
+        app.insertBefore(d, app.firstChild);
+      }
+    } else if (existente) {
+      existente.parentNode.removeChild(existente);
+    }
+  }
+  window.addEventListener('online', marcarRede);
+  window.addEventListener('offline', marcarRede);
+
+  // Ao carregar: se já existe sessão salva, mostra "Verificando seu acesso…"
+  // em vez do formulário de login — quem já entrou não deve ver tela de login
+  // enquanto o servidor confirma a sessão.
+  (function init(){
+    var stepChecking = document.getElementById('stepChecking');
+    var stepEmail = document.getElementById('stepEmail');
+    var session = PlataformaAzulAuth.getSession();
+
+    if (!session) {
+      stepEmail.style.display = 'flex';
+      return;
+    }
+
+    stepChecking.style.display = 'flex';
+
+    PlataformaAzulAuth.verifySession(function(ok, email){
+      stepChecking.style.display = 'none';
+      if (ok) {
+        showApp(email);
+      } else {
+        stepEmail.style.display = 'flex';
+        showGateMsg('Sua sessão expirou. Entre novamente.');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

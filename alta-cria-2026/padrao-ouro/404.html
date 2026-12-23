@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><style id="pa-carregando">html{visibility:hidden}</style>
+<script src="../../auth.js"></script>
+<script>
+  if (window.PlataformaAzulAuth && typeof PlataformaAzulAuth.guard === 'function') {
+    PlataformaAzulAuth.guard({hubUrl: new URL('../../', location.href).href});
+    document.getElementById('pa-carregando').remove();
+  } else {
+    location.replace(new URL('../../', location.href).href);
+  }
+</script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="3;url=index.html" http-equiv="refresh"/><title>Página não encontrada | Padrão Ouro 2026</title><link href="style.css?v=125" rel="stylesheet"/><link href="manifest.webmanifest?v=101" rel="manifest"/><link href="FAVICON.png?v=107" rel="icon" type="image/png"/><link href="apple-touch-icon.png?v=101" rel="apple-touch-icon" sizes="180x180"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><meta content="Padrão Ouro" name="apple-mobile-web-app-title"/><meta content="website" property="og:type"/><meta content="Página não encontrada | Padrão Ouro 2026" property="og:title"/><meta content="Padrão Ouro de Criação de Bezerras e Novilhas Leiteiras - 4ª edição." property="og:description"/><meta content="pt_BR" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="en_US" property="og:locale:alternate"/><meta content="es_ES" property="og:locale:alternate"/></head><body><main class="page-hero"><div class="page-hero-inner"><span class="section-kicker">Erro 404</span><h1>Página não encontrada</h1><p>Você será direcionado para o início do Padrão Ouro 2026.</p><a class="btn btn-primary" href="index.html">Voltar ao início</a></div></main><script src="translate.js?v=106"></script></body></html>
