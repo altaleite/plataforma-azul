@@ -52,6 +52,14 @@ for rel in PAGINAS:
     if len(re.findall(r'"propriet[aá]rio"\s*:', h)) > 3:
         erros.append('DADO DE CLIENTE: vários "proprietário" em JSON: ' + rel)
 
+# 6) o que é só da Plataforma tem de sair do arquivo do cliente (visualizador do WhatsApp bloqueia site externo)
+g = ler('analise-genetica/index.html')
+if g.count("[data-pa-login],[data-remover-no-cliente]") < 2: erros.append('Análise Genética: arquivo do cliente voltaria a levar chamada externa')
+for rel in PAGINAS:
+    for tag in re.findall(r'<script[^>]*pa-tema\.js[^>]*>', ler(rel)):
+        if rel.split('/')[0] in ('analise-genetica', 'ideagri', 'excel-dcu', 'comparativo-acw') and 'data-remover-no-cliente' not in tag:
+            erros.append('pa-tema.js sem data-remover-no-cliente: ' + rel)
+
 # 5) dados cifrados
 for nome, minimo in (('cadastro', 1000), ('consulta', 1000), ('acw', 200)):
     p = RAIZ / 'dados' / (nome + '.enc')
